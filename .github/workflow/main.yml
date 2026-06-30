@@ -1,0 +1,30 @@
+name: Deploy Static Web to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+# ตั้งค่า Permission ตามที่โจทย์กำหนด
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: ดึงโค้ด (ใช้ชื่อ Actions ตามเงื่อนไขโจทย์: actions/ชื่อนักศึกษา-รหัส 3 ตัวหลัง)
+      # *หมายเหตุ: หากระบบแจ้ง Error ให้เปลี่ยนกลับเป็น actions/checkout@v4 นะครับ
+      - name: Checkout Code
+        uses: actions/Phattadon-015@v4 # <<-- อย่าลืมเปลี่ยนเป็น "ชื่อภาษาอังกฤษ-รหัส3ตัวหลัง" ของคุณเอง
+
+      # Step 2: ทำการ Deploy ไปยัง GitHub Pages
+      - name: Deploy to GitHub Pages
+        uses: actions/gh-pages@v4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          publish_dir: ./ # โฟลเดอร์ที่เก็บไฟล์ index.html, style.css, script.js (ในที่นี้คือโฟลเดอร์หลัก)
